@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ATS + SEO -->
+<title>Ishana SR | Software Developer Portfolio</title>
+<meta name="description" content="Ishana SR - Computer Science Engineering student, aspiring software developer skilled in Python, web development, machine learning, React, Django, and data science.">
+<meta name="keywords" content="Software Developer, Computer Science Engineer, Python Developer, Web Developer, Full Stack Developer, Machine Learning, Data Science, React, Django, HTML, CSS, JavaScript">
+
+<style>
+:root {
+    --bg-main: #0a1020;          /* deep navy */
+    --card-bg: #11182a;
+    --accent: #38bdf8;           /* soft cyan */
+    --accent-soft: #7dd3fc;
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --border-glow: rgba(56, 189, 248, 0.35);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+@keyframes softGlow {
+    0% { box-shadow: 0 0 15px rgba(56,189,248,0.15); }
+    50% { box-shadow: 0 0 30px rgba(56,189,248,0.35); }
+    100% { box-shadow: 0 0 15px rgba(56,189,248,0.15); }
+}
+
+.section {
+    animation: softGlow 6s ease-in-out infinite;
+}
+
+
+/* ================= BODY ================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-muted);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ================= BACKGROUND ================= */
+.bg-animation {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #0b0f14, #140000, #0b0f14);
+    background-size: 300% 300%;
+    animation: bgMove 18s ease infinite;
+    z-index: -2;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.grid-lines {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(225, 6, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(225, 6, 0, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: -1;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ================= HEADER ================= */
+header {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 1px solid var(--border-glow);
+    box-shadow: 0 0 30px var(--border-glow);
+    animation: fadeDown 1s ease forwards;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+
+h1 {
+    font-size: 3rem;
+    color: var(--text-main);
+    text-shadow: 0 0 15px rgba(0, 172, 225, 0.422);
+}
+
+.subtitle {
+    margin-top: 0.5rem;
+    letter-spacing: 1px;
+}
+
+/* ================= CONTACT ================= */
+.contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.contact-info a {
+    text-decoration: none;
+    color: var(--accent);
+    border: 1px solid var(--border-glow);
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.contact-info a:hover {
+    background:rgba(56, 189, 248, 0.45);
+    color: var(--text-main);
+    transform: translateY(-2px);
+}
+
+/* ================= RESUME BUTTON ================= */
+.resume-btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.7rem 1.8rem;
+    border-radius: 30px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.resume-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45);
+}
+
+
+/* ================= SECTIONS ================= */
+.section {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-top: 2rem;
+    border: 1px solid var(--border-glow);
+    box-shadow: 0 0 20px var(--border-glow);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+}
+
+/* ================= SKILLS ================= */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.skill-category {
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid var(--border-glow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-category:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.skill-category h3 {
+    color: var(--text-main);
+    margin-bottom: 1rem;
+}
+
+.skill-category ul {
+    list-style: none;
+}
+
+.skill-category li::before {
+    content: "▹ ";
+    color: var(--accent);
+}
+
+/* ================= PROJECTS ================= */
+.project-card {
+    margin-bottom: 1.5rem;
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid var(--border-glow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+
+.project-card h3 {
+    color: var(--text-main);
+}
+
+.project-card ul {
+    margin-left: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+/* ================= EDUCATION & CERTS ================= */
+.education-item,
+.certificate-item {
+    border-radius: 15px;
+    border: 1px solid var(--border-glow);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.education-item:hover,
+.certificate-item:hover {
+    transform: translateX(6px);
+}
+
+.certificate-item strong {
+    color: var(--text-main);
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    margin: 3rem 0 1rem;
+    font-size: 0.9rem;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    .contact-info { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-animation"></div>
+<div class="grid-lines"></div>
+
+<div class="container">
+
+<header>
+    <h1>ISHANA SR</h1>
+    <p class="subtitle">ASPIRING SOFTWARE DEVELOPER</p>
+
+    <div class="contact-info">
+        <a href="mailto:isr35564@gmail.com">📧 Email</a>
+        <a href="tel:+919633359321">📱 Phone</a>
+        <a href="https://linkedin.com/in/ishana-s-r112006349" target="_blank">💼 LinkedIn</a>
+        <a href="https://github.com/isr35564-hue" target="_blank">💻 GitHub</a>
+    </div>
+
+    <!-- Resume Button -->
+<a href="./resume.pdf" class="resume-btn" target="_blank" rel="noopener">
+    ⬇ View / Download Resume
+</a>
+
+</header>
+
+<section class="section">
+<h2>About Me</h2>
+<p>
+Computer Science Engineering student with hands-on experience in Python,
+web development, and machine learning. Skilled in building full-stack
+applications, data-driven models, and clean user interfaces. Actively
+seeking software developer internships and entry-level roles.
+</p>
+</section>
+
+<section class="section">
+<h2>Technical Skills</h2>
+<div class="skills-grid">
+    <div class="skill-category">
+        <h3>Languages</h3>
+        <ul>
+            <li>Python</li>
+            <li>C</li>
+            <li>Java (Basics)</li>
+        </ul>
+    </div>
+    <div class="skill-category">
+        <h3>Web</h3>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+        </ul>
+    </div>
+    <div class="skill-category">
+        <h3>Frameworks & Tools</h3>
+        <ul>
+            <li>React</li>
+            <li>Django</li>
+            <li>Jupyter Notebook</li>
+        </ul>
+    </div>
+</div>
+</section>
+
+<section class="section">
+<h2>Projects</h2>
+
+<div class="project-card">
+    <h3>Medical Insurance Fraud Detection</h3>
+    <ul>
+        <li>Built ML-based fraud detection using ensemble models</li>
+        <li>Performed preprocessing and feature engineering</li>
+        <li>Achieved 90%+ accuracy using F1-score and ROC-AUC</li>
+    </ul>
+</div>
+
+<div class="project-card">
+    <h3>Event Management System</h3>
+    <ul>
+        <li>Developed a full-stack web application</li>
+        <li>Implemented role-based access control</li>
+        <li>Designed responsive UI with backend integration</li>
+    </ul>
+</div>
+</section>
+
+<section class="section">
+<h2>Education</h2>
+
+<div class="education-item">
+    <strong>B.Tech in Computer Science</strong><br>
+    Muthoot Institute of Technology and Science<br>
+    2022 – 2026 | GPA: 8.05
+</div>
+
+<div class="education-item">
+    <strong>Senior Secondary (XII)</strong><br>
+    Ursuline Senior Secondary School | 92.6%
+</div>
+
+<div class="education-item">
+    <strong>Secondary (X)</strong><br>
+    Ursuline Senior Secondary School | 90%
+</div>
+</section>
+<section class="section">
+<h2>Location & Availability</h2>
+<ul>
+    <li><strong>Current Location:</strong> Kannur, Kerala, India</li>
+    <li><strong>Relocation:</strong> Open to relocation (India & International)</li>
+    <li><strong>Work Mode:</strong> On-site / Hybrid / Remote</li>
+</ul>
+</section>
+
+<!-- ✅ LANGUAGES -->
+<section class="section">
+<h2>Languages</h2>
+<ul>
+    <li><strong>English</strong> – Professional Working Proficiency</li>
+    <li><strong>Malayalam</strong> – Native</li>
+    <li><strong>Hindi</strong> – Conversational</li>
+</ul>
+</section>
+
+
+
+
+
+<section class="section">
+<h2>Certificates</h2>
+
+<div class="certificate-item"><strong>Python for Data Science</strong> – NPTEL</div>
+<div class="certificate-item"><strong>Data Fundamentals</strong> – IBM SkillsBuild</div>
+<div class="certificate-item"><strong>Emerging Technologies</strong> – IBM SkillsBuild</div>
+<div class="certificate-item"><strong>Project Management</strong> – IBM SkillsBuild</div>
+<div class="certificate-item"><strong>Linguaskill (B2)</strong> – Cambridge</div>
+
+</section>
+
+<footer>
+<p>© 2026 Ishana SR | Kannur, Kerala</p>
+</footer>
+
+</div>
+
+<!-- ATS KEYWORDS -->
+<div style="display:none;">
+Software Developer, Computer Science Engineer, Python Developer,
+Web Developer, Full Stack Developer, Machine Learning,
+Data Science, HTML, CSS, JavaScript, React, Django,
+GitHub, SQL, REST API, Agile, Problem Solving
+</div>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+}, { threshold: 0.15 });
+
+sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
